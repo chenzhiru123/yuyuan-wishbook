@@ -1,0 +1,12 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="512" height="512" rx="116" fill="#F5EFE6"/>
+  <circle cx="416" cy="92" r="48" fill="#E8D6C3" opacity="0.65"/>
+  <circle cx="92" cy="438" r="72" fill="#EADCCD" opacity="0.55"/>
+  <g transform="rotate(-5 256 256)">
+    <rect x="98" y="84" width="316" height="344" rx="30" fill="#B85246"/>
+    <rect x="116" y="102" width="280" height="308" rx="20" stroke="#F6E8D8" stroke-opacity="0.72" stroke-width="2.5" stroke-dasharray="5 7"/>
+    <text x="256" y="322" text-anchor="middle" fill="#FFF7EC" font-family="STKaiti, KaiTi, 'Songti SC', serif" font-size="212" font-weight="600">愿</text>
+    <path d="M256 352c7-11 24-8 24 5 0 11-16 19-24 26-8-7-24-15-24-26 0-13 17-16 24-5Z" fill="#F6D7C7" opacity="0.93"/>
+  </g>
+  <path d="M396 136l6 15 15 6-15 6-6 15-6-15-15-6 15-6 6-15Z" fill="#D7B078"/>
+</svg>

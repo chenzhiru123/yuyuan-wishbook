@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: yuyuan-wishbook
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: APP_ACCESS_CODE
+        sync: false
