@@ -1,0 +1,60 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/wallet/wallet",
+    "pages/wishes/wishes",
+    "pages/memories/memories",
+    "pages/mine/mine",
+    "pages/onboard/onboard",
+    "pages/tasks/tasks",
+    "pages/task-edit/task-edit",
+    "pages/wish-edit/wish-edit"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#f5efe6",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "予愿",
+    "backgroundColor": "#f5efe6",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#9b8b7d",
+    "selectedColor": "#b85246",
+    "backgroundColor": "#fffaf4",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "今日",
+        "iconPath": "assets/tab/home.png",
+        "selectedIconPath": "assets/tab/home-active.png"
+      },
+      {
+        "pagePath": "pages/wallet/wallet",
+        "text": "存折",
+        "iconPath": "assets/tab/wallet.png",
+        "selectedIconPath": "assets/tab/wallet-active.png"
+      },
+      {
+        "pagePath": "pages/wishes/wishes",
+        "text": "愿望",
+        "iconPath": "assets/tab/wishes.png",
+        "selectedIconPath": "assets/tab/wishes-active.png"
+      },
+      {
+        "pagePath": "pages/memories/memories",
+        "text": "时光",
+        "iconPath": "assets/tab/memories.png",
+        "selectedIconPath": "assets/tab/memories-active.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "assets/tab/mine.png",
+        "selectedIconPath": "assets/tab/mine-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

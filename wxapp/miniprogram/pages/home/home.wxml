@@ -1,0 +1,234 @@
+<view class="page-shell home-page">
+  <view wx:if="{{loading && !state}}" class="loading-screen">
+    <view class="loading-dot"></view>
+    <text>正在打开今天的小屋</text>
+  </view>
+
+  <view wx:elif="{{loadError && !state}}" class="card empty-state">
+    <view class="empty-icon">!</view>
+    <text class="empty-title">小屋暂时没有回应</text>
+    <text class="empty-copy">{{loadError}}</text>
+    <button class="btn btn-primary btn-small" style="margin-top: 24rpx;" bindtap="retry">重新打开</button>
+  </view>
+
+  <block wx:else>
+    <view class="hero fade-up">
+      <view class="hero-orbit"></view>
+      <view class="hero-date-row">
+        <text class="hero-date">{{state.heroDate}}</text>
+        <text wx:if="{{state.couple.togetherDays}}" class="hero-together">{{state.togetherText}}</text>
+        <text wx:else class="hero-together hero-together--quiet">今天也有一点想你</text>
+      </view>
+      <view class="hero-title">{{state.greeting}}，<text class="hand hero-name">{{state.me.shortName}}</text>。</view>
+      <view class="hero-sub">今天也不必很厉害，认真完成一件小事，就离一个愿望更近一点。</view>
+      <view class="hero-stats">
+        <view class="hero-stat">
+          <text class="hero-stat-number">{{state.today.mineCompleted}}</text>
+          <text class="hero-stat-label">今天已完成</text>
+        </view>
+        <view class="hero-stat-line"></view>
+        <view class="hero-stat">
+          <text class="hero-stat-number">{{state.today.partnerCompleted}}</text>
+          <text class="hero-stat-label">{{state.partner.shortName}} 今天</text>
+        </view>
+        <view class="hero-stat-line"></view>
+        <view class="hero-stat">
+          <text class="hero-stat-number">{{state.stats.couple.activeTasks}}</text>
+          <text class="hero-stat-label">我们的约定</text>
+        </view>
+      </view>
+      <view class="hero-stamp"><text>SINCERELY</text><text>YOURS</text></view>
+    </view>
+
+    <view class="passbook-strip fade-up" style="animation-delay: 60ms;" bindtap="goWallet">
+      <view class="passbook-icon">🎟</view>
+      <view class="passbook-copy">
+        <text class="passbook-eyebrow">MY WISH PASSBOOK</text>
+        <text class="passbook-title">{{state.me.shortName}}的许愿存折</text>
+      </view>
+      <view class="passbook-balance">
+        <text class="passbook-number">{{state.wallets.me.cards}}</text>
+        <text class="passbook-unit">张许愿卡</text>
+      </view>
+      <view class="passbook-frags">
+        <view class="between">
+          <text class="passbook-frag-label">✨ 许愿碎片</text>
+          <text class="passbook-frag-count">{{state.wallets.me.fragments}} / {{state.couple.fragmentsPerCard}}</text>
+        </view>
+        <view class="frag-track">
+          <view class="frag-fill" style="width: {{state.wallets.me.progressPercent}}%;"></view>
+        </view>
+      </view>
+      <view class="passbook-arrow"></view>
+    </view>
+
+    <view class="dashboard-grid">
+      <view class="section fade-up" style="animation-delay: 100ms;">
+        <view class="section-head between">
+          <view>
+            <text class="eyebrow">TODAY'S PROMISES</text>
+            <view class="section-title-row">
+              <text class="section-title">今天的约定</text>
+              <text wx:if="{{state.pendingCount}}" class="count-badge">{{state.pendingCount}} 件等你</text>
+              <text wx:elif="{{state.isDoneAll}}" class="count-badge count-badge--done">都收好啦</text>
+            </view>
+            <text class="section-sub">每完成一件，就给未来的愿望存一点路费。</text>
+          </view>
+          <button class="btn btn-primary btn-small" bindtap="addTask">＋ 新增</button>
+        </view>
+
+        <view class="task-toolbar between">
+          <view class="pill-tabs">
+            <view
+              wx:for="{{filters}}"
+              wx:key="key"
+              class="pill-tab {{filter === item.key ? 'is-active' : ''}}"
+              data-key="{{item.key}}"
+              bindtap="onFilter"
+            >{{item.label}} {{item.count}}</view>
+          </view>
+          <text class="text-btn text-btn--muted" bindtap="goTasks">管理约定</text>
+        </view>
+
+        <view class="task-list" wx:if="{{filteredTasks.length}}">
+          <view
+            wx:for="{{filteredTasks}}"
+            wx:key="id"
+            class="task-row {{item.isDone ? 'is-done' : ''}}"
+          >
+            <view
+              class="task-stamp {{item.isDone ? 'is-done' : ''}} {{busyTaskId === item.id ? 'is-busy' : ''}}"
+              data-id="{{item.id}}"
+              bindtap="onTaskCheck"
+            >
+              <text wx:if="{{item.isDone}}" class="stamp-text">成</text>
+              <text wx:elif="{{busyTaskId === item.id}}" class="stamp-loading">…</text>
+              <text wx:else class="stamp-hollow">✦</text>
+            </view>
+            <view class="task-body">
+              <view class="task-title-row">
+                <text class="task-emoji">{{item.icon}}</text>
+                <text class="task-title">{{item.title}}</text>
+                <text class="tag {{item.rewardType === 'cards' ? 'tag-card' : 'tag-fragment'}}">{{item.rewardText}}</text>
+              </view>
+              <text wx:if="{{item.note}}" class="task-note">{{item.note}}</text>
+              <view class="task-meta">
+                <view class="avatar avatar--{{item.ownerTone}} avatar--small task-owner-avatar">{{item.owner.letter}}</view>
+                <text>{{item.ownerName}}</text>
+                <text class="tag-dot"></text>
+                <text>{{item.cadenceText}}</text>
+                <block wx:if="{{item.isDone}}">
+                  <text class="tag-dot"></text>
+                  <text class="task-done-text">{{item.doneMeta}}</text>
+                </block>
+              </view>
+            </view>
+            <text wx:if="{{item.isDone}}" class="task-undo" data-id="{{item.id}}" catchtap="onTaskCheck">撤销</text>
+            <text wx:else class="task-waiting">待完成</text>
+          </view>
+        </view>
+
+        <view wx:else class="empty-state task-empty">
+          <view class="empty-icon">☾</view>
+          <text class="empty-title">{{state.tasks.length ? '这个筛选下没有约定' : '小屋里还没有约定'}}</text>
+          <button class="btn btn-primary btn-small" style="margin-top: 22rpx;" bindtap="addTask">写下第一个约定</button>
+        </view>
+
+        <button class="add-bar" bindtap="addTask">
+          <text>＋ 再写一个新的约定</text>
+          <text class="add-bar-note">约定可以是你们任何一个人的</text>
+        </button>
+      </view>
+
+      <view class="side-stack">
+        <view class="wish-peek card fade-up" style="animation-delay: 150ms;" bindtap="goWishes">
+          <view class="between">
+            <view>
+              <text class="eyebrow">A WISH IN THE AIR</text>
+              <text class="side-title">最近的心愿</text>
+            </view>
+            <view class="side-seal">✉</view>
+          </view>
+          <block wx:if="{{state.latestPendingWish}}">
+            <view class="wish-route">
+              <view class="avatar avatar--{{state.latestPendingWish.wisher.tone}} avatar--small">{{state.latestPendingWish.wisher.letter}}</view>
+              <text>{{state.latestPendingWish.wisher.shortName}} → {{state.latestPendingWish.recipient.shortName}}</text>
+              <text class="wish-route-time">{{state.latestPendingWish.createdText}}</text>
+            </view>
+            <text class="wish-quote">“{{state.latestPendingWish.content}}”</text>
+            <view class="between wish-footer">
+              <text class="wish-status">♡ 正在等一个兑现</text>
+              <text class="text-btn">去看看</text>
+            </view>
+          </block>
+          <block wx:elif="{{state.latestFulfilledWish}}">
+            <view class="wish-route">
+              <text>{{state.latestFulfilledWish.wisher.shortName}} → {{state.latestFulfilledWish.recipient.shortName}}</text>
+              <text class="wish-route-time">已实现</text>
+            </view>
+            <text class="wish-quote">“{{state.latestFulfilledWish.content}}”</text>
+            <view class="between wish-footer">
+              <text class="wish-status wish-status--done">✓ 已经好好实现了</text>
+              <text class="text-btn">回忆一下</text>
+            </view>
+          </block>
+          <view wx:else class="wish-empty">
+            <text class="wish-empty-mark">✉</text>
+            <text>还没有寄出的愿望。</text>
+            <text class="muted">等第一张许愿卡到手，写一个给 TA 吧。</text>
+            <text class="text-btn">去存折看看</text>
+          </view>
+        </view>
+
+        <view class="streak-card fade-up" style="animation-delay: 200ms;">
+          <view class="between">
+            <view>
+              <text class="eyebrow streak-eyebrow">A LITTLE PERSISTENCE</text>
+              <text class="side-title side-title--light">小小的坚持</text>
+            </view>
+            <text class="streak-spark">✦</text>
+          </view>
+          <view class="streak-number"><text class="streak-number-value">{{state.stats.me.currentStreak}}</text><text class="streak-day">天</text></view>
+          <text class="streak-copy">{{state.stats.me.currentStreak ? '连续完成约定的日子，正在慢慢变长。' : '从今天开始，也会是一段很长的故事。'}}</text>
+          <view class="week-dots">
+            <view wx:for="{{state.weekCells}}" wx:key="date" class="week-dot">
+              <view class="week-circle {{item.count ? 'is-done' : ''}} {{item.isToday ? 'is-today' : ''}}">
+                <text wx:if="{{item.count}}">✓</text>
+              </view>
+              <text>{{item.day}}</text>
+            </view>
+          </view>
+          <view class="streak-footer between">
+            <text>最长连续 {{state.stats.me.bestStreak}} 天</text>
+            <text bindtap="goTasks">约定管理</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="page-footer">
+      <text>♡</text>
+      <text>认真生活，认真偏心。</text>
+      <text class="footer-mark">ZR &amp; SH</text>
+    </view>
+  </block>
+
+  <view wx:if="{{ceremony}}" class="ceremony-layer" catchtap="dismissCeremony" catchtouchmove="noop">
+    <view class="ceremony-petals">
+      <view wx:for="{{petals}}" wx:key="*this" class="ceremony-petal petal-{{item}}"></view>
+    </view>
+    <view class="ceremony-card">
+      <text class="ceremony-eyebrow">A LITTLE MOMENT</text>
+      <view class="ceremony-seal-wrap">
+        <view class="ceremony-ring"></view>
+        <view class="ceremony-seal ceremony-seal--{{ceremony.tone}}">{{ceremony.seal}}</view>
+      </view>
+      <text class="ceremony-title">{{ceremony.title}}</text>
+      <text class="ceremony-task">「{{ceremony.task}}」</text>
+      <view class="ceremony-rule"></view>
+      <text class="ceremony-reward">{{ceremony.reward}}</text>
+      <text class="ceremony-helper">{{ceremony.helper}}</text>
+      <text class="ceremony-close">轻触收好</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,107 @@
+<view class="page-shell wishes-page">
+  <view wx:if="{{loading && !state}}" class="loading-screen">
+    <view class="loading-dot"></view>
+    <text>正在打开愿望信箱</text>
+  </view>
+
+  <view wx:elif="{{loadError && !state}}" class="card empty-state">
+    <view class="empty-icon">!</view>
+    <text class="empty-title">愿望信箱暂时打不开</text>
+    <text class="empty-copy">{{loadError}}</text>
+    <button class="btn btn-primary btn-small" style="margin-top: 24rpx;" bindtap="retry">再试一次</button>
+  </view>
+
+  <block wx:else>
+    <view class="page-heading fade-up">
+      <text class="eyebrow">OUR LITTLE WISHES</text>
+      <text class="page-title">我们的愿望。</text>
+      <text class="page-sub">把想要一起发生的事，认真写下来，然后等它慢慢成真。</text>
+      <button wx:if="{{hasCards}}" class="btn btn-primary btn-small heading-btn" bindtap="createWish">✉ 用许愿卡许愿 · {{state.wallets.me.cards}}</button>
+      <button wx:else class="btn btn-soft btn-small heading-btn" bindtap="goWallet">先去攒一张许愿卡</button>
+    </view>
+
+    <view class="wish-banner fade-up">
+      <text class="banner-mark">“</text>
+      <text class="banner-quote">许愿不是把期待交给运气，
+是把想和你一起做的事，认真说出口。</text>
+      <view class="banner-stats">
+        <view class="banner-stat"><text class="banner-number">{{state.stats.couple.pendingWishes}}</text><text class="banner-label">正在期待</text></view>
+        <view class="banner-line"></view>
+        <view class="banner-stat"><text class="banner-number">{{state.stats.couple.fulfilledWishes}}</text><text class="banner-label">已经实现</text></view>
+        <view class="banner-line"></view>
+        <view class="banner-stat"><text class="banner-number">{{state.wallets.me.cards}}</text><text class="banner-label">我的许愿卡</text></view>
+      </view>
+      <view class="banner-stamp">WITH LOVE</view>
+    </view>
+
+    <view class="wish-toolbar">
+      <view class="pill-tabs">
+        <view
+          wx:for="{{filters}}"
+          wx:key="key"
+          class="pill-tab {{filter === item.key ? 'is-active' : ''}}"
+          data-key="{{item.key}}"
+          bindtap="onFilter"
+        >{{item.label}} {{item.count}}</view>
+      </view>
+    </view>
+
+    <view wx:if="{{filteredWishes.length}}" class="wish-list">
+      <view wx:for="{{filteredWishes}}" wx:key="id" class="wish-note wish-note--{{item.status}} fade-up">
+        <view class="wish-tape"></view>
+        <view class="wish-head">
+          <view class="wish-people">
+            <view class="wish-avatars">
+              <view class="avatar avatar--{{item.wisher.tone}} avatar--small">{{item.wisher.letter}}</view>
+              <text class="wish-arrow">→</text>
+              <view class="avatar avatar--{{item.recipient.tone}} avatar--small wish-avatar-second">{{item.recipient.letter}}</view>
+            </view>
+            <view class="wish-people-copy">
+              <text class="wish-from">{{item.route}}</text>
+              <text class="wish-date">{{item.createdText}}</text>
+            </view>
+          </view>
+          <view class="wish-stamp wish-stamp--{{item.status}}">
+            <text>{{item.status === 'fulfilled' ? '♡' : '✦'}}</text>
+            <text>{{item.statusText}}</text>
+          </view>
+        </view>
+
+        <text class="wish-content">“{{item.content}}”</text>
+
+        <view wx:if="{{item.status === 'fulfilled'}}" class="fulfilled-box">
+          <text class="fulfilled-title">♡ 由 {{item.recipient.shortName}} 亲手实现</text>
+          <text wx:if="{{item.fulfillNote}}" class="fulfilled-note">{{item.fulfillNote}}</text>
+          <text wx:else class="fulfilled-note muted">没有留言，也把这份心愿好好收下了。</text>
+        </view>
+
+        <text wx:if="{{item.status === 'withdrawn'}}" class="withdrawn-note">这个愿望被轻轻收回，许愿卡已经回到存折。</text>
+
+        <view wx:if="{{item.status === 'pending'}}" class="wish-actions">
+          <text class="wish-pending-copy">{{item.canFulfill ? '这个愿望在等你' : '等待对方拆开并实现'}}</text>
+          <view class="wish-buttons">
+            <text wx:if="{{item.canWithdraw}}" class="withdraw-btn" data-id="{{item.id}}" bindtap="withdraw">收回愿望</text>
+            <button wx:if="{{item.canFulfill}}" class="btn btn-primary btn-small" data-id="{{item.id}}" bindtap="fulfill">♡ 我来实现</button>
+          </view>
+        </view>
+        <view wx:else class="wish-actions wish-actions--quiet">
+          <text>{{item.status === 'fulfilled' ? '实现于 ' + item.fulfilledText : '已收回'}}</text>
+          <text class="wish-seal-text">{{item.status === 'fulfilled' ? 'DONE' : 'RETURNED'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:else class="card empty-state wish-empty">
+      <view class="empty-icon">✉</view>
+      <text class="empty-title">{{emptyTitle}}</text>
+      <text class="empty-copy">{{emptyCopy}}</text>
+      <button wx:if="{{hasCards}}" class="btn btn-primary btn-small" style="margin-top: 22rpx;" bindtap="createWish">写第一个愿望</button>
+      <button wx:else class="btn btn-soft btn-small" style="margin-top: 22rpx;" bindtap="goWallet">去看看存折</button>
+    </view>
+
+    <view class="page-footer">
+      <text>♡</text>
+      <text>愿望被实现的时候，日子就多了一枚书签。</text>
+    </view>
+  </block>
+</view>

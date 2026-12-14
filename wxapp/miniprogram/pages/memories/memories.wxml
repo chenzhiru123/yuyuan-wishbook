@@ -1,0 +1,142 @@
+<view class="page-shell memories-page">
+  <view wx:if="{{loading && !state}}" class="loading-screen">
+    <view class="loading-dot"></view>
+    <text>正在翻阅旧时光</text>
+  </view>
+
+  <view wx:elif="{{loadError && !state}}" class="card empty-state">
+    <view class="empty-icon">!</view>
+    <text class="empty-title">时光信箱暂时打不开</text>
+    <text class="empty-copy">{{loadError}}</text>
+    <button class="btn btn-primary btn-small" style="margin-top: 24rpx;" bindtap="retry">再试一次</button>
+  </view>
+
+  <block wx:else>
+    <view class="page-heading fade-up">
+      <text class="eyebrow">OUR LITTLE ARCHIVE</text>
+      <text class="page-title">时光信箱。</text>
+      <text class="page-sub">那些认真完成的约定、认真许下的愿望，都会在这里留下邮戳。</text>
+    </view>
+
+    <view class="memory-summary fade-up">
+      <text class="summary-eyebrow">A LETTER TO OUR DAYS</text>
+      <text class="summary-title">日子有迹可循，
+<text class="summary-accent">喜欢也是。</text></text>
+      <text class="summary-copy" wx:if="{{state.couple.anniversary}}">从 {{anniversaryText}} 开始，你们已经一起走了 {{state.couple.togetherDays}} 天。</text>
+      <text class="summary-copy" wx:else>把在一起的纪念日写进小屋，以后每一次回头，都能看见故事从哪里开始。</text>
+      <text class="summary-together" wx:if="{{state.couple.anniversary}}">TOGETHER, STILL COUNTING.</text>
+      <view class="summary-signature">陈治儒 &amp; 张诗涵</view>
+      <view class="summary-seal">ZR<text>♥</text>SH</view>
+    </view>
+
+    <view class="memory-stats">
+      <view class="memory-stat">
+        <text class="memory-stat-icon">✓</text>
+        <text class="memory-stat-number">{{state.stats.couple.totalCompleted}}</text>
+        <text class="memory-stat-label">一起完成的约定</text>
+      </view>
+      <view class="memory-stat">
+        <text class="memory-stat-icon">♡</text>
+        <text class="memory-stat-number">{{state.stats.couple.fulfilledWishes}}</text>
+        <text class="memory-stat-label">被实现的愿望</text>
+      </view>
+      <view class="memory-stat">
+        <text class="memory-stat-icon">✦</text>
+        <text class="memory-stat-number">{{state.stats.couple.totalWishes}}</text>
+        <text class="memory-stat-label">认真许下的心愿</text>
+      </view>
+      <view class="memory-stat">
+        <text class="memory-stat-icon">☼</text>
+        <text class="memory-stat-number">{{bestStreak}}</text>
+        <text class="memory-stat-label">最长连续记录</text>
+      </view>
+    </view>
+
+    <view class="card heatmap-card fade-up">
+      <view class="between">
+        <view>
+          <text class="eyebrow">A MAP OF LITTLE DAYS</text>
+          <text class="card-title">最近的 35 天</text>
+        </view>
+        <text class="heatmap-note">每一格，都是一天</text>
+      </view>
+      <view class="heatmap">
+        <view wx:for="{{state.heatmap}}" wx:key="date" class="heat-cell level-{{item.level}} {{item.isToday ? 'is-today' : ''}}">
+          <text wx:if="{{item.count}}" class="heat-dot"></text>
+        </view>
+      </view>
+      <view class="heatmap-legend">
+        <text>{{heatStart}}</text>
+        <view class="legend-scale">
+          <text>少</text>
+          <view class="heat-cell level-0 legend-cell"></view>
+          <view class="heat-cell level-1 legend-cell"></view>
+          <view class="heat-cell level-2 legend-cell"></view>
+          <view class="heat-cell level-3 legend-cell"></view>
+          <text>多</text>
+        </view>
+        <text>{{heatEnd}}</text>
+      </view>
+      <text class="heatmap-copy">一两个小约定，也算认真生活。不用把每一天都填满。</text>
+    </view>
+
+    <view class="card badges-card fade-up">
+      <view class="between">
+        <view>
+          <text class="eyebrow">LITTLE MILESTONES</text>
+          <text class="card-title">小小里程碑</text>
+        </view>
+        <text class="heatmap-note">{{unlockedCount}} / 4</text>
+      </view>
+      <view class="badge-list">
+        <view wx:for="{{achievements}}" wx:key="key" class="badge-item {{item.unlocked ? 'is-unlocked' : 'is-locked'}}">
+          <view class="badge-icon">{{item.unlocked ? item.icon : '○'}}</view>
+          <view class="badge-copy">
+            <text class="badge-title">{{item.title}}</text>
+            <text class="badge-desc">{{item.desc}}</text>
+          </view>
+          <text wx:if="{{item.unlocked}}" class="badge-lit">已点亮</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="card timeline-card fade-up">
+      <view class="between">
+        <view>
+          <text class="eyebrow">THE STORY SO FAR</text>
+          <text class="card-title">小屋大事记</text>
+        </view>
+        <text class="heatmap-note">{{state.activity.length}} 条</text>
+      </view>
+
+      <view wx:if="{{state.activity.length}}" class="timeline">
+        <view wx:for="{{state.activity}}" wx:key="id" class="timeline-item">
+          <view class="timeline-rail">
+            <view class="timeline-dot timeline-dot--{{item.tone}}">✦</view>
+          </view>
+          <view class="timeline-body">
+            <view class="between timeline-top">
+              <text class="timeline-text">{{item.text}}</text>
+              <text class="timeline-time">{{item.dateText}}</text>
+            </view>
+            <text wx:if="{{item.detail}}" class="timeline-detail">{{item.detail}}</text>
+            <view wx:if="{{item.cardText || item.fragmentText}}" class="timeline-tags">
+              <text wx:if="{{item.cardText}}" class="timeline-tag">{{item.cardText}}</text>
+              <text wx:if="{{item.fragmentText}}" class="timeline-tag timeline-tag--frag">{{item.fragmentText}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view wx:else class="empty-state">
+        <view class="empty-icon">✉</view>
+        <text class="empty-title">大事记还在等第一笔</text>
+        <text class="empty-copy">完成一个约定、许下一个愿望，这里就会留下第一枚邮戳。</text>
+      </view>
+    </view>
+
+    <view class="page-footer">
+      <text>♡</text>
+      <text>我们一起走过的日子，都算数。</text>
+    </view>
+  </block>
+</view>

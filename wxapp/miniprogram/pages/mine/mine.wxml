@@ -1,0 +1,134 @@
+<view class="page-shell mine-page">
+  <view wx:if="{{loading && !state}}" class="loading-screen">
+    <view class="loading-dot"></view>
+    <text>正在推开小屋的门</text>
+  </view>
+
+  <view wx:elif="{{loadError && !state}}" class="card empty-state">
+    <view class="empty-icon">!</view>
+    <text class="empty-title">小屋暂时打不开</text>
+    <text class="empty-copy">{{loadError}}</text>
+    <button class="btn btn-primary btn-small" style="margin-top: 24rpx;" bindtap="retry">再试一次</button>
+  </view>
+
+  <block wx:else>
+    <view class="mine-hero fade-up">
+      <view class="mine-avatar avatar avatar--{{state.me.tone}} avatar--large">{{state.me.letter}}</view>
+      <view class="mine-copy">
+        <text class="eyebrow">A ROOM OF OUR OWN</text>
+        <text class="mine-name">{{state.me.name}}</text>
+        <text class="mine-sub">和 {{state.partner.name}} 一起 · 这间小屋已经认领</text>
+      </view>
+      <view class="mine-seal">愿</view>
+    </view>
+
+    <view class="card settings-card fade-up">
+      <view class="setting-head">
+        <view class="setting-icon">✎</view>
+        <view>
+          <text class="setting-title">小屋资料</text>
+          <text class="setting-sub">名字会出现在约定、愿望和存折里。</text>
+        </view>
+      </view>
+
+      <view class="profile-fields">
+        <view class="field profile-field">
+          <text class="label">陈治儒的名字</text>
+          <input class="input" value="{{formNames.zhiru}}" data-id="zhiru" bindinput="onNameInput" maxlength="12" placeholder="陈治儒" placeholder-class="placeholder" />
+        </view>
+        <view class="field profile-field">
+          <text class="label">张诗涵的名字</text>
+          <input class="input" value="{{formNames.shihan}}" data-id="shihan" bindinput="onNameInput" maxlength="12" placeholder="张诗涵" placeholder-class="placeholder" />
+        </view>
+        <view class="field">
+          <view class="between">
+            <text class="label">在一起的纪念日</text>
+            <text wx:if="{{anniversary}}" class="clear-link" bindtap="clearAnniversary">清除</text>
+          </view>
+          <picker mode="date" value="{{anniversary || '2024-05-20'}}" end="{{maxDate}}" bindchange="onDateChange">
+            <view class="date-display {{anniversary ? '' : 'is-empty'}}">{{anniversary || '选择纪念日'}}</view>
+          </picker>
+          <text class="field-note">写下来后，今天就会变成有编号的一天。</text>
+        </view>
+      </view>
+
+      <text wx:if="{{profileError}}" class="form-error">{{profileError}}</text>
+      <button class="btn btn-primary btn-block save-btn" bindtap="saveProfile" disabled="{{profileBusy}}">{{profileBusy ? '正在保存…' : '保存资料'}}</button>
+    </view>
+
+    <view class="card settings-card fade-up" style="animation-delay: 60ms;">
+      <view class="setting-head">
+        <view class="setting-icon">✦</view>
+        <view>
+          <text class="setting-title">碎片合成规则</text>
+          <text class="setting-sub">多少枚许愿碎片可以拼成一张许愿卡。</text>
+        </view>
+      </view>
+
+      <view class="rule-row">
+        <button class="rule-step" data-delta="-1" bindtap="stepThreshold">−</button>
+        <view class="rule-value">
+          <text class="rule-number">{{threshold}}</text>
+          <text class="rule-label">枚碎片 = 1 张卡</text>
+        </view>
+        <button class="rule-step" data-delta="1" bindtap="stepThreshold">＋</button>
+      </view>
+
+      <view class="rule-presets">
+        <view wx:for="{{presets}}" wx:key="*this" class="rule-preset {{threshold === item ? 'is-active' : ''}}" data-value="{{item}}" bindtap="setThresholdPreset">{{item}}</view>
+      </view>
+
+      <view class="rule-preview">
+        <text>现在有 {{state.wallets.me.fragments}} 枚碎片</text>
+        <text>按这个规则可以合成 {{possibleCards}} 张</text>
+      </view>
+      <text wx:if="{{ruleError}}" class="form-error">{{ruleError}}</text>
+      <button class="btn btn-soft btn-block save-btn" bindtap="saveRule" disabled="{{ruleBusy}}">{{ruleBusy ? '正在保存…' : '保存规则'}}</button>
+    </view>
+
+    <view class="menu-card card fade-up" style="animation-delay: 100ms;">
+      <view class="menu-row" bindtap="goTasks">
+        <view class="menu-icon">☰</view>
+        <view class="menu-copy">
+          <text class="menu-title">约定管理</text>
+          <text class="menu-sub">新增、修改、收起你们的小约定</text>
+        </view>
+        <view class="menu-arrow"></view>
+      </view>
+      <view class="menu-row" bindtap="goWishes">
+        <view class="menu-icon">✉</view>
+        <view class="menu-copy">
+          <text class="menu-title">愿望信箱</text>
+          <text class="menu-sub">看看最近的心愿和已经实现的愿望</text>
+        </view>
+        <view class="menu-arrow"></view>
+      </view>
+      <view class="menu-row" bindtap="goMemories">
+        <view class="menu-icon">✧</view>
+        <view class="menu-copy">
+          <text class="menu-title">时光信箱</text>
+          <text class="menu-sub">连续打卡、纪念日和你们的大事记</text>
+        </view>
+        <view class="menu-arrow"></view>
+      </view>
+    </view>
+
+    <view class="reset-card fade-up" style="animation-delay: 140ms;">
+      <view class="reset-copy">
+        <text class="reset-title">试用数据</text>
+        <text class="reset-sub">清空许愿卡、碎片、愿望和完成记录，恢复新版初始约定。身份绑定会保留。</text>
+      </view>
+      <button class="btn btn-danger btn-block" bindtap="resetTrial" disabled="{{resetBusy}}">{{resetBusy ? '正在重置…' : '重置试用数据'}}</button>
+    </view>
+
+    <view class="tiny-note">
+      <text>你的微信已经和「{{state.me.name}}」绑定</text>
+      <text>这间小屋只有你们两个微信可以进入</text>
+    </view>
+
+    <view class="page-footer">
+      <text>♡</text>
+      <text>认真生活，认真偏心。</text>
+    </view>
+  </block>
+</view>

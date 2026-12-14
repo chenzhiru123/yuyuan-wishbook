@@ -1,0 +1,126 @@
+.wish-heading {
+  padding: 6rpx 8rpx 23rpx;
+}
+
+.wish-title {
+  display: block;
+  margin-top: 6rpx;
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 50rpx;
+  line-height: 1.35;
+}
+
+.wish-sub {
+  display: block;
+  margin-top: 8rpx;
+  color: #7e7064;
+  font-size: 21rpx;
+  line-height: 1.8;
+}
+
+.compose-card {
+  padding: 28rpx 24rpx;
+}
+
+.route {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12rpx 18rpx;
+  border-radius: 999rpx;
+  background: #f8f1e8;
+}
+
+.route-name {
+  color: #6e6156;
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 21rpx;
+}
+
+.route-arrow {
+  margin: 0 11rpx;
+  color: #b7a495;
+  font-size: 22rpx;
+}
+
+.compose-field {
+  margin-top: 24rpx;
+}
+
+.counter {
+  color: #b4a292;
+  font-family: Georgia, serif;
+  font-size: 17rpx;
+}
+
+.wish-textarea {
+  min-height: 280rpx;
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 28rpx;
+  line-height: 1.9;
+}
+
+.suggestion-block {
+  margin-top: 22rpx;
+}
+
+.suggestion-label {
+  display: block;
+  color: #9b8b7d;
+  font-size: 19rpx;
+}
+
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 10rpx;
+  gap: 9rpx;
+}
+
+.suggestion {
+  padding: 7rpx 15rpx;
+  border: 1rpx solid #efe5da;
+  border-radius: 999rpx;
+  color: #6e6156;
+  background: #fbf5ed;
+  font-size: 19rpx;
+}
+
+.cost-note {
+  display: flex;
+  align-items: flex-start;
+  margin-top: 23rpx;
+  padding: 16rpx 18rpx;
+  border-radius: 15rpx;
+  color: #8d7a6a;
+  background: #f8f2e9;
+  font-size: 18rpx;
+  line-height: 1.8;
+}
+
+.cost-note text:first-child {
+  flex: 0 0 auto;
+  margin-right: 8rpx;
+  color: #b85246;
+}
+
+.submit-btn {
+  margin-top: 24rpx;
+}
+
+.submit-btn[disabled] {
+  opacity: 0.55;
+}
+
+.balance-note {
+  display: block;
+  margin-top: 14rpx;
+  color: #a99889;
+  font-family: Georgia, serif;
+  font-size: 17rpx;
+  text-align: center;
+}
+
+.form-error {
+  margin-top: 18rpx;
+}

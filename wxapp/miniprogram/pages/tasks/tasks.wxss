@@ -1,0 +1,278 @@
+.page-heading {
+  position: relative;
+  padding: 6rpx 8rpx 22rpx;
+}
+
+.page-title {
+  display: block;
+  margin-top: 6rpx;
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 54rpx;
+  line-height: 1.35;
+}
+
+.page-sub {
+  display: block;
+  margin-top: 8rpx;
+  color: #7e7064;
+  font-size: 21rpx;
+  line-height: 1.8;
+}
+
+.heading-btn {
+  margin-top: 20rpx;
+}
+
+.manage-note {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 17rpx;
+  padding: 17rpx 20rpx;
+  border: 1rpx solid #dce5d7;
+  border-radius: 22rpx;
+  color: #33463a;
+  background: #eef3ea;
+  font-size: 19rpx;
+  line-height: 1.7;
+}
+
+.manage-note-mark {
+  flex: 0 0 auto;
+  margin-right: 10rpx;
+  color: #687d69;
+}
+
+.manage-card {
+  padding: 25rpx 23rpx;
+}
+
+.card-title {
+  display: block;
+  margin-top: 4rpx;
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 36rpx;
+}
+
+.manage-count {
+  color: #9b8b7d;
+  font-family: Georgia, serif;
+  font-size: 18rpx;
+}
+
+.manage-list {
+  margin-top: 14rpx;
+}
+
+.manage-task {
+  display: flex;
+  align-items: flex-start;
+  padding: 21rpx 0;
+  border-top: 1rpx dashed #efe5da;
+}
+
+.manage-task:first-child {
+  border-top: 0;
+}
+
+.manage-icon {
+  display: flex;
+  width: 64rpx;
+  height: 64rpx;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18rpx;
+  background: #fbf5ed;
+  font-size: 32rpx;
+}
+
+.manage-body {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  margin-left: 14rpx;
+  flex-direction: column;
+}
+
+.manage-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7rpx;
+}
+
+.manage-title {
+  color: #302923;
+  font-size: 24rpx;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.manage-done {
+  color: #b85246;
+  font-size: 16rpx;
+}
+
+.manage-note-copy {
+  display: block;
+  margin-top: 3rpx;
+  color: #9b8b7d;
+  font-size: 18rpx;
+  line-height: 1.6;
+}
+
+.manage-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 7rpx;
+  color: #9b8b7d;
+  font-size: 17rpx;
+}
+
+.manage-meta .avatar {
+  width: 30rpx;
+  height: 30rpx;
+  margin-right: 5rpx;
+  font-size: 13rpx;
+}
+
+.manage-actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10rpx;
+  margin-left: 8rpx;
+}
+
+.manage-action {
+  padding: 2rpx 3rpx;
+  color: #b85246;
+  font-size: 18rpx;
+}
+
+.manage-action--muted {
+  color: #a99889;
+}
+
+.manage-action--danger {
+  color: #a8463f;
+}
+
+.add-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 15rpx;
+  padding: 18rpx 20rpx;
+  border: 1rpx dashed #dbc9b8;
+  border-radius: 18rpx;
+  color: #7e7064;
+  font-size: 20rpx;
+}
+
+.add-bar-note {
+  color: #b4a292;
+  font-size: 17rpx;
+}
+
+.archived-card {
+  margin-top: 18rpx;
+  padding: 2rpx 23rpx;
+}
+
+.archived-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 0;
+}
+
+.archived-copy {
+  display: flex;
+  flex-direction: column;
+}
+
+.archived-title {
+  margin-top: 3rpx;
+  color: #302923;
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 29rpx;
+}
+
+.archived-count {
+  margin-left: 6rpx;
+  color: #9b8b7d;
+  font-family: inherit;
+  font-size: 17rpx;
+}
+
+.archived-arrow {
+  color: #9b8b7d;
+  font-family: Georgia, serif;
+  font-size: 30rpx;
+}
+
+.archived-row {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+  border-top: 1rpx dashed #efe5da;
+  opacity: 0.8;
+}
+
+.archived-icon {
+  display: flex;
+  width: 48rpx;
+  height: 48rpx;
+  align-items: center;
+  justify-content: center;
+  border-radius: 13rpx;
+  background: #f4ece2;
+  font-size: 24rpx;
+}
+
+.archived-body {
+  display: flex;
+  flex: 1;
+  margin-left: 12rpx;
+  flex-direction: column;
+}
+
+.archived-title-text {
+  color: #6e6156;
+  font-size: 21rpx;
+}
+
+.archived-meta {
+  color: #9b8b7d;
+  font-size: 16rpx;
+}
+
+.restore-btn {
+  color: #b85246;
+  font-size: 19rpx;
+}
+
+.archived-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: flex-end;
+  flex-direction: column;
+  gap: 9rpx;
+  margin-left: 8rpx;
+}
+
+.delete-btn {
+  color: #a8463f;
+  font-size: 18rpx;
+}
+
+.archived-empty {
+  display: block;
+  padding: 0 0 22rpx;
+  color: #9b8b7d;
+  font-size: 18rpx;
+  line-height: 1.7;
+}

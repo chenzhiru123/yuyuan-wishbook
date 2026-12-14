@@ -1,0 +1,72 @@
+<view class="onboard-page">
+  <view class="onboard-top fade-up">
+    <view class="brand">
+      <view class="seal">愿</view>
+      <view class="brand-copy">
+        <text class="brand-name">予愿</text>
+        <text class="brand-en">OUR WISHBOOK</text>
+      </view>
+    </view>
+    <text class="onboard-eyebrow">FOR THE TWO OF US</text>
+    <text class="onboard-title">推门进来吧。</text>
+    <text class="onboard-sub">一间只属于陈治儒和张诗涵的小屋。
+完成约定，攒下许愿卡，把日子过成情书。</text>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-screen">
+    <view class="loading-dot"></view>
+    <text>正在打开我们的小屋</text>
+  </view>
+
+  <view wx:elif="{{error}}" class="card onboard-card">
+    <view class="empty-icon">!</view>
+    <text class="empty-title">小屋的门暂时卡住了</text>
+    <text class="empty-copy">{{error}}</text>
+    <button class="btn btn-primary btn-small onboard-retry" bindtap="retry">再试一次</button>
+  </view>
+
+  <view wx:elif="{{locked}}" class="card onboard-card locked-card fade-up">
+    <view class="lock-seal">囍</view>
+    <text class="empty-title">这间小屋已经有主人啦</text>
+    <text class="empty-copy">只有已经绑定的两个微信可以进入。
+如果你觉得这是误绑，请在云开发控制台里检查 wishbook 数据。</text>
+    <view class="locked-members">
+      <view wx:for="{{members}}" wx:key="id" class="locked-member">
+        <view class="avatar avatar--{{item.tone}} avatar--small">{{item.letter}}</view>
+        <text>{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="card onboard-card fade-up">
+    <text class="choose-eyebrow">FIRST HELLO</text>
+    <text class="choose-title">你是哪一位？</text>
+    <text class="choose-sub">第一次进入需要选一次身份，之后会与微信绑定，不用再选。</text>
+
+    <view class="identity-list">
+      <button
+        wx:for="{{members}}"
+        wx:key="id"
+        class="identity-item {{item.isBound ? 'is-bound' : ''}}"
+        bindtap="choose"
+        data-id="{{item.id}}"
+        disabled="{{busy}}"
+      >
+        <view class="avatar avatar--{{item.tone}} avatar--large">{{item.letter}}</view>
+        <view class="identity-copy">
+          <text class="identity-name">{{item.name}}</text>
+          <text class="identity-role">{{item.roleLabel}} · {{item.isBound ? '已经被绑定' : '第一次进来'}}</text>
+        </view>
+        <view class="identity-mark" wx:if="{{!item.isBound}}">→</view>
+        <view class="identity-mark is-bound-mark" wx:else>已绑定</view>
+      </button>
+    </view>
+
+    <view class="onboard-note">
+      <text>只属于你们的私人小屋</text>
+      <text>许愿卡 · 约定 · 悄悄话</text>
+    </view>
+  </view>
+
+  <text class="onboard-bottom">ZR <text>♥</text> SH · MADE WITH LOVE</text>
+</view>

@@ -1,0 +1,239 @@
+.edit-heading {
+  padding: 6rpx 8rpx 23rpx;
+}
+
+.edit-title {
+  display: block;
+  margin-top: 6rpx;
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 50rpx;
+  line-height: 1.35;
+}
+
+.edit-sub {
+  display: block;
+  margin-top: 7rpx;
+  color: #7e7064;
+  font-size: 21rpx;
+}
+
+.form-card {
+  padding: 27rpx 24rpx;
+}
+
+.form-field {
+  margin-top: 22rpx;
+}
+
+.form-field:first-child {
+  margin-top: 0;
+}
+
+.counter {
+  color: #b4a292;
+  font-family: Georgia, serif;
+  font-size: 17rpx;
+}
+
+.hint {
+  color: #9b8b7d;
+  font-size: 17rpx;
+  line-height: 1.6;
+}
+
+.owner-options {
+  display: flex;
+  gap: 12rpx;
+}
+
+.owner-option {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  padding: 15rpx 14rpx;
+  border: 1rpx solid #e6d9cb;
+  border-radius: 19rpx;
+  background: #fbf6ef;
+}
+
+.owner-option.is-active {
+  border-color: #e2b9ae;
+  background: #fffaf4;
+  box-shadow: 0 0 0 4rpx #fbeeea;
+}
+
+.owner-copy {
+  display: flex;
+  min-width: 0;
+  margin-left: 9rpx;
+  flex: 1;
+  flex-direction: column;
+}
+
+.owner-name {
+  font-size: 21rpx;
+  font-weight: 600;
+}
+
+.owner-role {
+  margin-top: 1rpx;
+  color: #9b8b7d;
+  font-size: 16rpx;
+}
+
+.owner-check {
+  color: #b85246;
+  font-size: 21rpx;
+}
+
+.segmented {
+  display: flex;
+  padding: 5rpx;
+  border-radius: 16rpx;
+  background: #f2e8dc;
+}
+
+.segment {
+  flex: 1;
+  min-height: 57rpx;
+  border-radius: 12rpx;
+  color: #6e6156;
+  font-size: 21rpx;
+  line-height: 57rpx;
+  text-align: center;
+}
+
+.segment.is-active {
+  color: #302923;
+  background: #fffaf4;
+  box-shadow: 0 5rpx 13rpx -12rpx rgba(65, 44, 30, 0.7);
+  font-weight: 600;
+}
+
+.reward-grid {
+  display: flex;
+  gap: 12rpx;
+}
+
+.reward-type {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  padding: 15rpx;
+  border: 1rpx solid #e6d9cb;
+  border-radius: 19rpx;
+  background: #fbf6ef;
+}
+
+.reward-type.is-active {
+  border-color: #e2b9ae;
+  background: #fffaf4;
+  box-shadow: 0 0 0 4rpx #fbeeea;
+}
+
+.reward-type-icon {
+  margin-right: 9rpx;
+  font-size: 30rpx;
+}
+
+.reward-type > view {
+  display: flex;
+  flex-direction: column;
+}
+
+.reward-type-title {
+  font-size: 20rpx;
+  font-weight: 600;
+}
+
+.reward-type-sub {
+  margin-top: 1rpx;
+  color: #9b8b7d;
+  font-size: 15rpx;
+  line-height: 1.5;
+}
+
+.reward-config {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18rpx;
+  padding: 16rpx 18rpx;
+  border: 1rpx dashed #decdbd;
+  border-radius: 19rpx;
+  background: #fcf7f0;
+}
+
+.reward-config-copy {
+  display: flex;
+  flex-direction: column;
+}
+
+.reward-config-copy .hint {
+  margin-top: 2rpx;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border: 1rpx solid #e6d9cb;
+  border-radius: 999rpx;
+  background: #fffaf4;
+}
+
+.stepper-btn {
+  display: flex;
+  width: 54rpx;
+  height: 54rpx;
+  align-items: center;
+  justify-content: center;
+  color: #6e6156;
+  font-family: Georgia, serif;
+  font-size: 28rpx;
+}
+
+.stepper-value {
+  min-width: 38rpx;
+  color: #302923;
+  font-family: Georgia, serif;
+  font-size: 30rpx;
+  font-weight: 600;
+  text-align: center;
+}
+
+.icon-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7rpx;
+}
+
+.icon-option {
+  display: flex;
+  width: calc((100% - 49rpx) / 8);
+  height: 57rpx;
+  align-items: center;
+  justify-content: center;
+  border: 1rpx solid transparent;
+  border-radius: 14rpx;
+  font-size: 30rpx;
+}
+
+.icon-option.is-active {
+  border-color: #e2b9ae;
+  background: #fbeeea;
+}
+
+.optional {
+  color: #9b8b7d;
+  font-size: 17rpx;
+  font-weight: 400;
+}
+
+.save-btn {
+  margin-top: 26rpx;
+}
+
+.save-btn[disabled] {
+  opacity: 0.55;
+}

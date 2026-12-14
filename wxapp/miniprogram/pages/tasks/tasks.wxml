@@ -1,0 +1,103 @@
+<view class="page-shell tasks-page">
+  <view wx:if="{{loading && !state}}" class="loading-screen">
+    <view class="loading-dot"></view>
+    <text>正在看看你们的约定</text>
+  </view>
+
+  <view wx:elif="{{loadError && !state}}" class="card empty-state">
+    <view class="empty-icon">!</view>
+    <text class="empty-title">约定暂时打不开</text>
+    <text class="empty-copy">{{loadError}}</text>
+  </view>
+
+  <block wx:else>
+    <view class="page-heading fade-up">
+      <text class="eyebrow">A LIST OF LITTLE PROMISES</text>
+      <text class="page-title">约定管理。</text>
+      <text class="page-sub">写下想认真完成的事，给每一件小事一个被记住的理由。</text>
+      <button class="btn btn-primary btn-small heading-btn" bindtap="addTask">＋ 新增约定</button>
+    </view>
+
+    <view class="manage-note">
+      <text class="manage-note-mark">☰</text>
+      <text>约定可以写给陈治儒，也可以写给张诗涵。编辑或收起都不会弄丢已经完成的记录。</text>
+    </view>
+
+    <view class="card manage-card">
+      <view class="between">
+        <view>
+          <text class="eyebrow">LIVE PROMISES</text>
+          <text class="card-title">正在进行的约定</text>
+        </view>
+        <text class="manage-count">{{state.tasks.length}} 个</text>
+      </view>
+
+      <view wx:if="{{state.tasks.length}}" class="manage-list">
+        <view wx:for="{{state.tasks}}" wx:key="id" class="manage-task">
+          <view class="manage-icon">{{item.icon}}</view>
+          <view class="manage-body">
+            <view class="manage-title-row">
+              <text class="manage-title">{{item.title}}</text>
+              <text wx:if="{{item.isDone}}" class="manage-done">✓ 本期已盖章</text>
+              <text class="tag {{item.rewardType === 'cards' ? 'tag-card' : 'tag-fragment'}}">{{item.rewardText}}</text>
+            </view>
+            <text wx:if="{{item.note}}" class="manage-note-copy">{{item.note}}</text>
+            <view class="manage-meta">
+              <view class="avatar avatar--{{item.ownerTone}} avatar--small">{{item.owner.letter}}</view>
+              <text>{{item.ownerName}}</text>
+              <text class="tag-dot"></text>
+              <text>{{item.cadenceText}}</text>
+            </view>
+          </view>
+          <view class="manage-actions">
+            <text class="manage-action" data-id="{{item.id}}" bindtap="editTask">编辑</text>
+            <text class="manage-action manage-action--muted" data-id="{{item.id}}" bindtap="archiveTask">收起</text>
+            <text class="manage-action manage-action--danger" data-id="{{item.id}}" bindtap="deleteTask">删除</text>
+          </view>
+        </view>
+      </view>
+      <view wx:else class="empty-state">
+        <view class="empty-icon">☰</view>
+        <text class="empty-title">还没有正在使用的约定</text>
+        <text class="empty-copy">先写下一个小目标，让日子有一个可以盖章的地方。</text>
+        <button class="btn btn-primary btn-small" style="margin-top: 22rpx;" bindtap="addTask">写下第一个约定</button>
+      </view>
+
+      <button class="add-bar" bindtap="addTask">
+        <text>＋ 再写一个新的约定</text>
+        <text class="add-bar-note">每天一点，也算数</text>
+      </button>
+    </view>
+
+    <view class="card archived-card">
+      <view class="archived-toggle" bindtap="toggleArchived">
+        <view class="archived-copy">
+          <text class="eyebrow">PUT AWAY FOR NOW</text>
+          <text class="archived-title">收起的约定 <text class="archived-count">{{state.archivedTasks.length}} 个</text></text>
+        </view>
+        <text class="archived-arrow">{{showArchived ? '⌃' : '⌄'}}</text>
+      </view>
+      <block wx:if="{{showArchived}}">
+        <view wx:if="{{state.archivedTasks.length}}" class="archived-list">
+          <view wx:for="{{state.archivedTasks}}" wx:key="id" class="archived-row">
+            <text class="archived-icon">{{item.icon}}</text>
+            <view class="archived-body">
+              <text class="archived-title-text">{{item.title}}</text>
+              <text class="archived-meta">{{item.ownerShort}} · {{item.cadenceText}}</text>
+            </view>
+            <view class="archived-actions">
+              <text class="restore-btn" data-id="{{item.id}}" bindtap="restoreTask">恢复</text>
+              <text class="delete-btn" data-id="{{item.id}}" bindtap="deleteTask">删除</text>
+            </view>
+          </view>
+        </view>
+        <text wx:else class="archived-empty">还没有收起任何约定。想暂时休息一下的时候，再回来这里。</text>
+      </block>
+    </view>
+
+    <view class="page-footer">
+      <text>♡</text>
+      <text>约定不是任务清单，是认真生活的证据。</text>
+    </view>
+  </block>
+</view>

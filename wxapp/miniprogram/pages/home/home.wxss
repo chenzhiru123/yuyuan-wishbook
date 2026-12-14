@@ -1,0 +1,925 @@
+.home-page {
+  padding-bottom: 60rpx;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 34rpx 31rpx 30rpx;
+  border-radius: 38rpx;
+  color: #fff7ec;
+  background:
+    radial-gradient(80% 100% at 105% -10%, rgba(237, 176, 146, 0.4), transparent 58%),
+    radial-gradient(80% 90% at -10% 110%, rgba(94, 40, 33, 0.4), transparent 58%),
+    linear-gradient(132deg, #9b3e34 0%, #b34f43 52%, #ca6b58 100%);
+  box-shadow: 0 30rpx 64rpx -48rpx rgba(98, 39, 31, 0.8);
+}
+
+.hero-orbit {
+  position: absolute;
+  top: -120rpx;
+  right: -110rpx;
+  width: 430rpx;
+  height: 430rpx;
+  border: 1rpx solid rgba(255, 245, 231, 0.14);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 38rpx rgba(255, 245, 231, 0.035),
+    0 0 0 76rpx rgba(255, 245, 231, 0.025);
+}
+
+.hero-date-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.hero-date {
+  color: rgba(255, 247, 236, 0.84);
+  font-size: 21rpx;
+  letter-spacing: 1rpx;
+}
+
+.hero-together {
+  padding: 5rpx 13rpx;
+  border: 1rpx solid rgba(255, 245, 231, 0.24);
+  border-radius: 999rpx;
+  color: rgba(255, 247, 236, 0.82);
+  background: rgba(255, 246, 234, 0.07);
+  font-size: 18rpx;
+}
+
+.hero-together--quiet {
+  color: rgba(255, 247, 236, 0.55);
+  background: transparent;
+}
+
+.hero-title {
+  position: relative;
+  z-index: 1;
+  margin-top: 28rpx;
+  color: #fff9ef;
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 53rpx;
+  line-height: 1.38;
+  letter-spacing: 1rpx;
+}
+
+.hero-name {
+  color: #ffe0b7;
+}
+
+.hero-sub {
+  position: relative;
+  z-index: 1;
+  max-width: 560rpx;
+  margin-top: 14rpx;
+  color: rgba(255, 247, 236, 0.72);
+  font-size: 22rpx;
+  line-height: 1.9;
+}
+
+.hero-stats {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  margin-top: 33rpx;
+  gap: 22rpx;
+}
+
+.hero-stat {
+  display: flex;
+  align-items: baseline;
+  gap: 8rpx;
+}
+
+.hero-stat-number {
+  color: #fff9ef;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 40rpx;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.hero-stat-label {
+  color: rgba(255, 247, 236, 0.6);
+  font-size: 18rpx;
+}
+
+.hero-stat-line {
+  width: 1rpx;
+  height: 34rpx;
+  background: rgba(255, 246, 233, 0.18);
+}
+
+.hero-stamp {
+  position: absolute;
+  right: 28rpx;
+  bottom: 25rpx;
+  display: flex;
+  align-items: flex-end;
+  flex-direction: column;
+  color: rgba(255, 246, 234, 0.28);
+  font-family: Georgia, serif;
+  font-size: 14rpx;
+  font-weight: 600;
+  letter-spacing: 3rpx;
+  line-height: 1.5;
+  text-align: right;
+}
+
+.passbook-strip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 20rpx;
+  padding: 23rpx 25rpx;
+  border: 1rpx solid #efe5da;
+  border-radius: 28rpx;
+  background: #fffaf4;
+  box-shadow: 0 18rpx 44rpx -38rpx rgba(76, 48, 32, 0.4);
+}
+
+.passbook-icon {
+  display: flex;
+  width: 59rpx;
+  height: 59rpx;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16rpx;
+  background: #fbeeea;
+  color: #b85246;
+  font-size: 29rpx;
+  transform: rotate(-4deg);
+}
+
+.passbook-copy {
+  display: flex;
+  min-width: 0;
+  margin-left: 16rpx;
+  flex: 1;
+  flex-direction: column;
+}
+
+.passbook-eyebrow {
+  color: #9b8b7d;
+  font-family: Georgia, serif;
+  font-size: 14rpx;
+  font-weight: 600;
+  letter-spacing: 3rpx;
+}
+
+.passbook-title {
+  margin-top: 2rpx;
+  color: #302923;
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 26rpx;
+  line-height: 1.4;
+}
+
+.passbook-balance {
+  display: flex;
+  align-items: baseline;
+  margin-left: 10rpx;
+}
+
+.passbook-number {
+  color: #302923;
+  font-family: Georgia, serif;
+  font-size: 48rpx;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.passbook-unit {
+  margin-left: 6rpx;
+  color: #7e7064;
+  font-size: 18rpx;
+}
+
+.passbook-frags {
+  width: 100%;
+  margin-top: 16rpx;
+  padding-top: 15rpx;
+  border-top: 1rpx dashed #e6d9cb;
+}
+
+.passbook-frag-label {
+  color: #5f7461;
+  font-size: 19rpx;
+}
+
+.passbook-frag-count {
+  color: #5f7461;
+  font-family: Georgia, serif;
+  font-size: 20rpx;
+}
+
+.frag-track {
+  height: 9rpx;
+  margin-top: 9rpx;
+  overflow: hidden;
+  border-radius: 999rpx;
+  background: #eee3d6;
+}
+
+.frag-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #a7b89e, #687d69);
+  transition: width 0.45s ease;
+}
+
+.passbook-arrow {
+  position: absolute;
+  right: 27rpx;
+  bottom: 90rpx;
+  width: 15rpx;
+  height: 15rpx;
+  border-top: 2rpx solid #c1af9f;
+  border-right: 2rpx solid #c1af9f;
+  transform: rotate(45deg);
+}
+
+.dashboard-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  margin-top: 20rpx;
+}
+
+.section {
+  padding: 28rpx 24rpx 22rpx;
+  border: 1rpx solid #efe5da;
+  border-radius: 34rpx;
+  background: #fffaf4;
+  box-shadow: 0 18rpx 44rpx -38rpx rgba(76, 48, 32, 0.34);
+}
+
+.section-head {
+  align-items: flex-start;
+  gap: 12rpx;
+}
+
+.section-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10rpx;
+  margin-top: 4rpx;
+}
+
+.count-badge {
+  padding: 4rpx 12rpx;
+  border-radius: 999rpx;
+  color: #963c33;
+  background: #fbefeb;
+  font-size: 18rpx;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.count-badge--done {
+  color: #33463a;
+  background: #e6ece2;
+}
+
+.task-toolbar {
+  margin-top: 22rpx;
+  gap: 12rpx;
+}
+
+.task-toolbar .text-btn {
+  flex: 0 0 auto;
+  font-size: 20rpx;
+}
+
+.task-list {
+  margin-top: 8rpx;
+}
+
+.task-row {
+  display: flex;
+  align-items: flex-start;
+  padding: 22rpx 0;
+  border-bottom: 1rpx dashed #efe5da;
+}
+
+.task-row:last-child {
+  border-bottom: 0;
+}
+
+.task-row.is-done .task-title {
+  color: #8e7f72;
+}
+
+.task-row.is-done .task-note {
+  color: #ab9a8b;
+}
+
+.task-stamp {
+  display: flex;
+  width: 56rpx;
+  height: 56rpx;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1rpx;
+  border: 2rpx dashed #d1beac;
+  border-radius: 50%;
+  color: #b85246;
+  background: transparent;
+  line-height: 1;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.task-stamp:active {
+  transform: scale(0.92);
+  background: #fbeeea;
+}
+
+.task-stamp.is-done {
+  border: 0;
+  border-radius: 14rpx;
+  color: #fff9ef;
+  background:
+    radial-gradient(70% 70% at 30% 20%, rgba(255, 246, 232, 0.18), transparent 60%),
+    #b85246;
+  box-shadow:
+    0 0 0 6rpx #fbefeb,
+    0 8rpx 16rpx -12rpx rgba(132, 51, 43, 0.7);
+  transform: rotate(-6deg);
+  animation: stampRow 0.38s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+.stamp-text {
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 23rpx;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.stamp-hollow {
+  color: #d1beac;
+  font-size: 21rpx;
+  opacity: 0.8;
+}
+
+.stamp-loading {
+  color: #b85246;
+  font-size: 23rpx;
+}
+
+.task-stamp.is-busy {
+  animation: stampPulse 0.9s ease-in-out infinite;
+}
+
+@keyframes stampRow {
+  0% {
+    opacity: 0;
+    transform: scale(1.55) rotate(-15deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(0.94) rotate(-4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-6deg);
+  }
+}
+
+@keyframes stampPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.task-body {
+  min-width: 0;
+  flex: 1;
+  margin-left: 18rpx;
+}
+
+.task-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7rpx;
+}
+
+.task-emoji {
+  font-size: 30rpx;
+  line-height: 1.2;
+}
+
+.task-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.task-note {
+  display: block;
+  margin-top: 4rpx;
+  color: #9b8b7d;
+  font-size: 20rpx;
+  line-height: 1.7;
+}
+
+.task-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 10rpx;
+  color: #9b8b7d;
+  font-size: 18rpx;
+  line-height: 1.5;
+}
+
+.task-owner-avatar {
+  width: 32rpx;
+  height: 32rpx;
+  margin-right: 5rpx;
+  font-size: 14rpx;
+}
+
+.task-done-text {
+  color: #b85246;
+}
+
+.task-undo {
+  flex: 0 0 auto;
+  margin-top: 4rpx;
+  padding: 3rpx 7rpx;
+  color: #a99889;
+  font-size: 18rpx;
+}
+
+.task-waiting {
+  flex: 0 0 auto;
+  margin-top: 5rpx;
+  padding: 3rpx 10rpx;
+  border: 1rpx dashed #d8c7b7;
+  border-radius: 999rpx;
+  color: #b4a292;
+  font-size: 16rpx;
+}
+
+.task-empty {
+  padding: 48rpx 20rpx;
+}
+
+.add-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12rpx;
+  padding: 18rpx 20rpx;
+  border: 1rpx dashed #dbc9b8;
+  border-radius: 18rpx;
+  color: #7e7064;
+  font-size: 21rpx;
+}
+
+.add-bar-note {
+  color: #b4a292;
+  font-size: 17rpx;
+}
+
+.side-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.wish-peek {
+  padding: 25rpx;
+}
+
+.side-title {
+  display: block;
+  margin-top: 4rpx;
+  color: #302923;
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 34rpx;
+  font-weight: 400;
+}
+
+.side-title--light {
+  color: #fff7ec;
+}
+
+.side-seal {
+  display: flex;
+  width: 54rpx;
+  height: 54rpx;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #b85246;
+  background: #fbeeea;
+  font-size: 25rpx;
+  transform: rotate(5deg);
+}
+
+.wish-route {
+  display: flex;
+  align-items: center;
+  margin-top: 20rpx;
+  color: #9b8b7d;
+  font-size: 18rpx;
+  gap: 6rpx;
+}
+
+.wish-route .avatar {
+  margin-right: 2rpx;
+}
+
+.wish-route-time {
+  margin-left: auto;
+  color: #b4a394;
+  font-family: Georgia, serif;
+  font-size: 17rpx;
+}
+
+.wish-quote {
+  display: block;
+  margin: 18rpx 0;
+  color: #302923;
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 29rpx;
+  line-height: 1.9;
+}
+
+.wish-footer {
+  padding-top: 14rpx;
+  border-top: 1rpx dashed #e6d9cb;
+}
+
+.wish-status {
+  color: #b85246;
+  font-size: 18rpx;
+}
+
+.wish-status--done {
+  color: #687d69;
+}
+
+.wish-empty {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  padding: 20rpx 10rpx 8rpx;
+  color: #9b8b7d;
+  font-size: 20rpx;
+  line-height: 1.8;
+  text-align: center;
+}
+
+.wish-empty-mark {
+  color: #b85246;
+  font-family: Georgia, serif;
+  font-size: 46rpx;
+  opacity: 0.6;
+}
+
+.wish-empty .text-btn {
+  margin-top: 8rpx;
+}
+
+.streak-card {
+  position: relative;
+  overflow: hidden;
+  padding: 27rpx 25rpx 20rpx;
+  border-radius: 34rpx;
+  color: #fff7ec;
+  background:
+    radial-gradient(80% 100% at 105% 0%, rgba(218, 183, 128, 0.16), transparent 60%),
+    linear-gradient(140deg, #3b4f40, #2f4035);
+  box-shadow: 0 26rpx 50rpx -38rpx rgba(35, 54, 40, 0.9);
+}
+
+.streak-eyebrow {
+  color: rgba(255, 247, 235, 0.42);
+}
+
+.streak-spark {
+  color: #e5c58f;
+  font-size: 32rpx;
+}
+
+.streak-number {
+  display: flex;
+  align-items: baseline;
+  margin-top: 14rpx;
+  gap: 7rpx;
+}
+
+.streak-number-value {
+  color: #fff8ee;
+  font-family: Georgia, serif;
+  font-size: 83rpx;
+  line-height: 0.9;
+}
+
+.streak-day {
+  color: rgba(255, 247, 235, 0.56);
+  font-size: 20rpx;
+}
+
+.streak-copy {
+  display: block;
+  margin-top: 7rpx;
+  color: rgba(255, 247, 235, 0.56);
+  font-size: 19rpx;
+  line-height: 1.75;
+}
+
+.week-dots {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20rpx;
+}
+
+.week-dot {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  color: rgba(255, 247, 235, 0.38);
+  font-size: 16rpx;
+}
+
+.week-circle {
+  display: flex;
+  width: 43rpx;
+  height: 43rpx;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 7rpx;
+  border: 1rpx solid rgba(255, 247, 235, 0.16);
+  border-radius: 50%;
+  color: #435a48;
+  background: rgba(255, 247, 235, 0.06);
+  font-size: 16rpx;
+}
+
+.week-circle.is-done {
+  border-color: transparent;
+  background: #ead3a7;
+}
+
+.week-circle.is-today {
+  box-shadow: 0 0 0 3rpx rgba(234, 211, 167, 0.8);
+}
+
+.streak-footer {
+  margin-top: 18rpx;
+  padding-top: 14rpx;
+  border-top: 1rpx dashed rgba(255, 247, 235, 0.14);
+  color: rgba(255, 247, 235, 0.45);
+  font-size: 17rpx;
+}
+
+.footer-mark {
+  font-family: Georgia, serif;
+  font-size: 14rpx;
+  letter-spacing: 3rpx;
+}
+
+
+/* Completion ceremony */
+.ceremony-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 34rpx;
+  background: rgba(43, 32, 25, 0.56);
+  animation: ceremonyFade 0.25s ease both;
+}
+
+.ceremony-card {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: 570rpx;
+  align-items: center;
+  flex-direction: column;
+  padding: 38rpx 34rpx 26rpx;
+  overflow: hidden;
+  border: 1rpx solid rgba(255, 255, 255, 0.7);
+  border-radius: 36rpx;
+  background:
+    radial-gradient(60% 80% at 100% 0%, rgba(244, 222, 209, 0.5), transparent 58%),
+    #fffaf3;
+  box-shadow: 0 40rpx 90rpx -40rpx rgba(48, 28, 18, 0.72);
+  animation: ceremonyCard 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ceremony-card::before {
+  content: "";
+  position: absolute;
+  inset: 12rpx;
+  border: 1rpx solid rgba(209, 190, 171, 0.38);
+  border-radius: 27rpx;
+  pointer-events: none;
+}
+
+.ceremony-eyebrow {
+  color: #a99889;
+  font-family: Georgia, serif;
+  font-size: 15rpx;
+  font-weight: 600;
+  letter-spacing: 3rpx;
+}
+
+.ceremony-seal-wrap {
+  position: relative;
+  display: flex;
+  width: 155rpx;
+  height: 155rpx;
+  align-items: center;
+  justify-content: center;
+  margin: 18rpx 0 11rpx;
+}
+
+.ceremony-ring {
+  position: absolute;
+  width: 132rpx;
+  height: 132rpx;
+  border: 1rpx dashed rgba(184, 82, 70, 0.32);
+  border-radius: 50%;
+  animation: ringBreathe 2s ease-out 0.2s both;
+}
+
+.ceremony-seal {
+  display: flex;
+  width: 116rpx;
+  height: 116rpx;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #fff7ec;
+  background:
+    radial-gradient(60% 60% at 30% 20%, rgba(255, 246, 232, 0.18), transparent 60%),
+    #b85246;
+  box-shadow:
+    inset 0 0 0 5rpx rgba(255, 245, 231, 0.18),
+    0 16rpx 26rpx -18rpx rgba(116, 42, 35, 0.8);
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 45rpx;
+  transform: rotate(-8deg);
+  animation: sealDrop 0.55s cubic-bezier(0.2, 1.25, 0.35, 1) 0.08s both;
+}
+
+.ceremony-seal--fragments {
+  background:
+    radial-gradient(60% 60% at 30% 20%, rgba(255, 246, 232, 0.16), transparent 60%),
+    #687d69;
+  box-shadow:
+    inset 0 0 0 5rpx rgba(255, 245, 231, 0.17),
+    0 16rpx 26rpx -18rpx rgba(46, 61, 49, 0.8);
+}
+
+.ceremony-title {
+  color: #302923;
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 38rpx;
+  line-height: 1.45;
+}
+
+.ceremony-task {
+  max-width: 480rpx;
+  margin-top: 9rpx;
+  color: #8d7a6a;
+  font-size: 21rpx;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.ceremony-rule {
+  width: 52rpx;
+  height: 1rpx;
+  margin: 22rpx 0 17rpx;
+  background: #e6d9cb;
+}
+
+.ceremony-reward {
+  color: #a8463f;
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 36rpx;
+  line-height: 1.4;
+}
+
+.ceremony-helper {
+  margin-top: 7rpx;
+  color: #9b8b7d;
+  font-size: 18rpx;
+  line-height: 1.7;
+}
+
+.ceremony-close {
+  margin-top: 21rpx;
+  color: #b7a596;
+  font-family: Georgia, serif;
+  font-size: 15rpx;
+  letter-spacing: 2rpx;
+}
+
+.ceremony-petals {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ceremony-petal {
+  position: absolute;
+  top: -30rpx;
+  width: 11rpx;
+  height: 19rpx;
+  border-radius: 2rpx 4rpx 2rpx 4rpx;
+  opacity: 0;
+  animation: ceremonyPetal 2.4s ease-in forwards;
+}
+
+.petal-1 { left: 12%; background: #e8b7a4; animation-delay: 0.1s; }
+.petal-2 { left: 22%; background: #d8ad67; animation-delay: 0.35s; width: 8rpx; height: 14rpx; }
+.petal-3 { left: 34%; background: #c9695a; animation-delay: 0.2s; }
+.petal-4 { left: 46%; background: #f0d7be; animation-delay: 0.55s; width: 8rpx; height: 15rpx; }
+.petal-5 { left: 57%; background: #d8ad67; animation-delay: 0.28s; }
+.petal-6 { left: 68%; background: #e8b7a4; animation-delay: 0.5s; width: 9rpx; height: 16rpx; }
+.petal-7 { left: 78%; background: #c9695a; animation-delay: 0.18s; }
+.petal-8 { left: 88%; background: #f0d7be; animation-delay: 0.42s; width: 8rpx; height: 13rpx; }
+.petal-9 { left: 8%; background: #d8ad67; animation-delay: 0.65s; width: 8rpx; height: 14rpx; }
+.petal-10 { left: 93%; background: #e8b7a4; animation-delay: 0.6s; width: 9rpx; height: 16rpx; }
+
+@keyframes ceremonyFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ceremonyCard {
+  from {
+    opacity: 0;
+    transform: translateY(18rpx) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sealDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-95rpx) scale(1.5) rotate(-16deg);
+  }
+  62% {
+    opacity: 1;
+    transform: translateY(6rpx) scale(0.96) rotate(-5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(-8deg);
+  }
+}
+
+@keyframes ringBreathe {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.45;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes ceremonyPetal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -20rpx, 0) rotate(0);
+  }
+  10% { opacity: 0.9; }
+  80% { opacity: 0.7; }
+  100% {
+    opacity: 0;
+    transform: translate3d(40rpx, 100vh, 0) rotate(220deg);
+  }
+}

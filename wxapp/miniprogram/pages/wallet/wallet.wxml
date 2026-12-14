@@ -1,0 +1,137 @@
+<view class="page-shell wallet-page">
+  <view wx:if="{{loading && !state}}" class="loading-screen">
+    <view class="loading-dot"></view>
+    <text>正在翻开存折</text>
+  </view>
+
+  <view wx:elif="{{loadError && !state}}" class="card empty-state">
+    <view class="empty-icon">!</view>
+    <text class="empty-title">存折暂时翻不开</text>
+    <text class="empty-copy">{{loadError}}</text>
+    <button class="btn btn-primary btn-small" style="margin-top: 24rpx;" bindtap="retry">再试一次</button>
+  </view>
+
+  <block wx:else>
+    <view class="page-heading fade-up">
+      <text class="eyebrow">MY WISH PASSBOOK</text>
+      <text class="page-title">我的许愿存折。</text>
+      <text class="page-sub">每一张许愿卡，都是认真生活换来的小任性。</text>
+    </view>
+
+    <view class="vault-card fade-up">
+      <view class="vault-orbit"></view>
+      <text class="vault-label">AVAILABLE WISH CARDS</text>
+      <view class="vault-count">
+        <text class="vault-number">{{state.wallets.me.cards}}</text>
+        <text class="vault-unit">张
+可用许愿卡</text>
+      </view>
+      <text class="vault-title">存下来的心意，
+随时可以兑现。</text>
+      <text class="vault-note">许愿卡没有有效期。想好了再花，也不迟。</text>
+      <button class="vault-btn" bindtap="openWish">
+        <text>♡</text>
+        <text>{{wishLabel}}</text>
+      </button>
+      <text class="vault-hint">{{wishHint}}</text>
+      <view class="vault-stamp">予愿
+WISH CARD</view>
+    </view>
+
+    <view class="fragment-card fade-up" style="animation-delay: 60ms;">
+      <view class="between">
+        <view>
+          <text class="eyebrow">COLLECT THE LITTLE PIECES</text>
+          <text class="card-title">许愿碎片</text>
+        </view>
+        <text class="fragment-spark">✦</text>
+      </view>
+
+      <view class="fragment-main">
+        <view class="fragment-number">
+          <text>{{state.wallets.me.fragments}}</text>
+          <text>/ {{state.couple.fragmentsPerCard}}</text>
+        </view>
+        <view class="fragment-copy">
+          <text>{{canCombine ? '碎片已经够啦，拼成一张许愿卡吧。' : '再攒 ' + missing + ' 枚，就能拼成一张许愿卡。'}}</text>
+          <text class="fragment-formula">{{state.couple.fragmentsPerCard}} 枚碎片 = 1 张许愿卡</text>
+        </view>
+      </view>
+
+      <view wx:if="{{showCells}}" class="fragment-cells">
+        <view wx:for="{{cells}}" wx:key="index" class="fragment-cell {{item.filled ? 'is-filled' : ''}}">
+          <text wx:if="{{item.filled}}">✦</text>
+        </view>
+      </view>
+      <view wx:else class="fragment-bar">
+        <view class="fragment-bar-fill" style="width: {{percent}}%;"></view>
+      </view>
+
+      <button class="btn btn-block fragment-btn {{canCombine ? 'btn-primary' : 'btn-soft'}}" bindtap="combine" disabled="{{!canCombine || busy}}">
+        {{combineLabel}}
+      </button>
+      <text class="fragment-hint">每一次小小的完成，都在往这里存一点光。</text>
+    </view>
+
+    <view class="ledger-card card fade-up" style="animation-delay: 100ms;">
+      <view class="between">
+        <view>
+          <text class="eyebrow">PASSBOOK ENTRIES</text>
+          <text class="card-title">存折明细</text>
+        </view>
+        <text class="ledger-count">{{state.ledger.length}} 条</text>
+      </view>
+
+      <view wx:if="{{state.ledger.length}}" class="ledger-list">
+        <view wx:for="{{state.ledger}}" wx:key="id" class="ledger-row">
+          <view class="ledger-icon ledger-icon--{{item.type}}">✦</view>
+          <view class="ledger-body">
+            <text class="ledger-label">{{item.label}}</text>
+            <text class="ledger-date">{{item.dateText}}{{item.wishContent ? ' · “' + item.wishContent + '”' : ''}}</text>
+          </view>
+          <view class="ledger-deltas">
+            <text wx:if="{{item.cardText}}" class="delta {{item.sign === 'positive' ? 'delta-positive' : 'delta-negative'}}">{{item.cardText}}</text>
+            <text wx:if="{{item.fragmentText}}" class="delta delta-fragment {{item.sign === 'positive' ? 'delta-positive' : 'delta-negative'}}">{{item.fragmentText}}</text>
+          </view>
+        </view>
+      </view>
+      <view wx:else class="empty-state ledger-empty">
+        <view class="empty-icon">☆</view>
+        <text class="empty-title">存折还是崭新的</text>
+        <text class="empty-copy">完成第一个约定之后，第一笔心意就会记在这里。</text>
+        <button class="btn btn-soft btn-small" style="margin-top: 18rpx;" bindtap="goHome">去看看今天的约定</button>
+      </view>
+    </view>
+
+    <view class="partner-card fade-up" style="animation-delay: 140ms;" wx:if="{{state.partner}}">
+      <view class="partner-head">
+        <view class="avatar avatar--{{state.partner.tone}} avatar--small">{{state.partner.letter}}</view>
+        <view>
+          <text class="eyebrow">THEIR PASSBOOK</text>
+          <text class="partner-name">{{state.partner.shortName}} 的存折</text>
+        </view>
+      </view>
+      <view class="partner-numbers">
+        <view>
+          <text class="partner-number">{{state.wallets.partner.cards}}</text>
+          <text class="partner-label">张许愿卡</text>
+        </view>
+        <view>
+          <text class="partner-number">{{state.wallets.partner.fragments}}</text>
+          <text class="partner-label">枚碎片</text>
+        </view>
+      </view>
+      <text class="partner-note">你也值得很多很多偏心。</text>
+    </view>
+
+    <view class="wallet-tip">
+      <text class="wallet-tip-mark">“</text>
+      <text>愿望不是索取，是我想和你一起做的事。</text>
+    </view>
+
+    <view class="page-footer">
+      <text>♡</text>
+      <text>认真生活，认真偏心。</text>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,69 @@
+<view class="page-shell wish-edit-page">
+  <view wx:if="{{loading}}" class="loading-screen">
+    <view class="loading-dot"></view>
+    <text>正在准备一张许愿卡</text>
+  </view>
+
+  <block wx:else>
+    <view class="wish-heading fade-up">
+      <text class="eyebrow">MAKE A LITTLE WISH</text>
+      <text class="wish-title">用一张许愿卡。</text>
+      <text class="wish-sub">写下一件 TA 能力范围内、你真心想要的小事。</text>
+    </view>
+
+    <view class="card compose-card fade-up">
+      <view class="route">
+        <view class="avatar avatar--{{me.tone}} avatar--small">{{me.letter}}</view>
+        <text class="route-name">{{me.shortName}}</text>
+        <text class="route-arrow">→</text>
+        <view class="avatar avatar--{{partner.tone}} avatar--small">{{partner.letter}}</view>
+        <text class="route-name">{{partner.shortName}}</text>
+      </view>
+
+      <view class="field compose-field">
+        <view class="between">
+          <text class="label">想请 {{partner.shortName}} 做什么？</text>
+          <text class="counter">{{content.length}}/280</text>
+        </view>
+        <textarea
+          class="textarea wish-textarea"
+          value="{{content}}"
+          bindinput="onInput"
+          maxlength="280"
+          placeholder="写下一件你真心想要的小事…"
+          placeholder-class="placeholder"
+          auto-height="{{false}}"
+        />
+      </view>
+
+      <view class="suggestion-block">
+        <text class="suggestion-label">✦ 不知道写什么？</text>
+        <view class="suggestions">
+          <text
+            wx:for="{{suggestions}}"
+            wx:key="*this"
+            class="suggestion"
+            data-value="{{item}}"
+            bindtap="useSuggestion"
+          >{{item}}</text>
+        </view>
+      </view>
+
+      <view class="cost-note">
+        <text>🎟</text>
+        <text>提交后会从存折里扣除 1 张许愿卡，愿望会安安静静地送到 {{partner.shortName}} 那里。</text>
+      </view>
+
+      <text wx:if="{{error}}" class="form-error">{{error}}</text>
+      <button class="btn btn-primary btn-block submit-btn" bindtap="submit" disabled="{{busy || cards === 0}}">
+        {{busy ? '正在寄出…' : '寄出愿望 · 许愿卡 -1'}}
+      </button>
+      <text class="balance-note">存折里还有 {{cards}} 张许愿卡</text>
+    </view>
+
+    <view class="page-footer">
+      <text>♡</text>
+      <text>愿望被认真说出口，就已经开始发生了。</text>
+    </view>
+  </block>
+</view>

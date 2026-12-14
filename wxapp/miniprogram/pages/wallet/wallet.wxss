@@ -1,0 +1,452 @@
+.page-heading {
+  padding: 6rpx 8rpx 25rpx;
+}
+
+.page-title {
+  display: block;
+  margin-top: 6rpx;
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 54rpx;
+  line-height: 1.35;
+}
+
+.page-sub {
+  display: block;
+  margin-top: 8rpx;
+  color: #7e7064;
+  font-size: 21rpx;
+  line-height: 1.8;
+}
+
+.vault-card {
+  position: relative;
+  overflow: hidden;
+  padding: 33rpx 30rpx 30rpx;
+  border-radius: 38rpx;
+  color: #fff7ec;
+  background:
+    radial-gradient(75% 100% at 100% 0%, rgba(178, 205, 164, 0.16), transparent 56%),
+    radial-gradient(80% 90% at 0% 110%, rgba(14, 25, 17, 0.38), transparent 55%),
+    linear-gradient(135deg, #34483a, #2b3b31 60%, #3c5041);
+  box-shadow: 0 34rpx 70rpx -48rpx rgba(37, 56, 42, 0.85);
+}
+
+.vault-orbit {
+  position: absolute;
+  top: -110rpx;
+  right: -90rpx;
+  width: 400rpx;
+  height: 400rpx;
+  border: 1rpx solid rgba(255, 247, 235, 0.08);
+  border-radius: 50%;
+  box-shadow: 0 0 0 50rpx rgba(255, 247, 235, 0.025);
+}
+
+.vault-label {
+  color: rgba(255, 247, 235, 0.42);
+  font-family: Georgia, serif;
+  font-size: 15rpx;
+  font-weight: 600;
+  letter-spacing: 3rpx;
+}
+
+.vault-count {
+  display: flex;
+  align-items: center;
+  margin-top: 14rpx;
+}
+
+.vault-number {
+  color: #fff9ef;
+  font-family: Georgia, serif;
+  font-size: 120rpx;
+  font-weight: 500;
+  line-height: 0.8;
+}
+
+.vault-unit {
+  margin-left: 16rpx;
+  color: rgba(255, 247, 235, 0.5);
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 20rpx;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+.vault-title {
+  display: block;
+  margin-top: 26rpx;
+  color: #fff7ec;
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 36rpx;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+.vault-note {
+  display: block;
+  margin-top: 10rpx;
+  color: rgba(255, 247, 235, 0.5);
+  font-size: 19rpx;
+  line-height: 1.8;
+}
+
+.vault-btn {
+  display: inline-flex;
+  min-height: 67rpx;
+  align-items: center;
+  gap: 9rpx;
+  margin-top: 26rpx;
+  padding: 0 24rpx;
+  border-radius: 999rpx;
+  color: #913b32;
+  background: #fff7ec;
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+.vault-btn text:first-child {
+  font-size: 27rpx;
+}
+
+.vault-hint {
+  display: inline-block;
+  margin-left: 14rpx;
+  color: rgba(255, 247, 235, 0.42);
+  font-size: 17rpx;
+}
+
+.vault-stamp {
+  position: absolute;
+  right: 30rpx;
+  bottom: 29rpx;
+  padding: 16rpx 14rpx;
+  border: 1rpx solid rgba(255, 247, 235, 0.15);
+  border-radius: 12rpx;
+  color: rgba(255, 247, 235, 0.25);
+  font-family: Georgia, serif;
+  font-size: 14rpx;
+  letter-spacing: 2rpx;
+  line-height: 1.7;
+  text-align: center;
+  transform: rotate(4deg);
+}
+
+.fragment-card {
+  margin-top: 20rpx;
+  padding: 27rpx 25rpx 24rpx;
+  border: 1rpx solid #efe5da;
+  border-radius: 32rpx;
+  background: #fffaf4;
+  box-shadow: 0 18rpx 44rpx -38rpx rgba(76, 48, 32, 0.34);
+}
+
+.card-title {
+  display: block;
+  margin-top: 4rpx;
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 36rpx;
+}
+
+.fragment-spark {
+  color: #687d69;
+  font-size: 34rpx;
+}
+
+.fragment-main {
+  display: flex;
+  align-items: center;
+  margin-top: 20rpx;
+  gap: 22rpx;
+}
+
+.fragment-number {
+  display: flex;
+  min-width: 175rpx;
+  align-items: baseline;
+  padding: 17rpx 20rpx;
+  border-radius: 20rpx;
+  color: #687d69;
+  background: #eef3ea;
+}
+
+.fragment-number text:first-child {
+  font-family: Georgia, serif;
+  font-size: 54rpx;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.fragment-number text:last-child {
+  margin-left: 6rpx;
+  color: #9b8b7d;
+  font-family: Georgia, serif;
+  font-size: 20rpx;
+}
+
+.fragment-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  color: #6e6156;
+  font-size: 21rpx;
+  line-height: 1.7;
+}
+
+.fragment-formula {
+  margin-top: 4rpx;
+  color: #9b8b7d;
+  font-family: Georgia, serif;
+  font-size: 18rpx;
+}
+
+.fragment-cells {
+  display: flex;
+  margin-top: 17rpx;
+  gap: 6rpx;
+}
+
+.fragment-cell {
+  display: flex;
+  height: 29rpx;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  border: 1rpx solid #e4d6c8;
+  border-radius: 7rpx;
+  color: transparent;
+  background: #f5ece1;
+  font-size: 16rpx;
+}
+
+.fragment-cell.is-filled {
+  border-color: #dce5d7;
+  color: #687d69;
+  background: #e6ece2;
+}
+
+.fragment-bar {
+  height: 13rpx;
+  margin-top: 17rpx;
+  overflow: hidden;
+  border-radius: 999rpx;
+  background: #eee3d6;
+}
+
+.fragment-bar-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: #687d69;
+}
+
+.fragment-btn {
+  margin-top: 22rpx;
+}
+
+.fragment-btn[disabled] {
+  opacity: 0.55;
+}
+
+.fragment-hint {
+  display: block;
+  margin-top: 12rpx;
+  color: #a99889;
+  font-size: 17rpx;
+  text-align: center;
+}
+
+.ledger-card {
+  margin-top: 20rpx;
+  padding: 27rpx 24rpx;
+}
+
+.ledger-count {
+  color: #9b8b7d;
+  font-family: Georgia, serif;
+  font-size: 18rpx;
+}
+
+.ledger-list {
+  margin-top: 12rpx;
+}
+
+.ledger-row {
+  display: flex;
+  align-items: center;
+  padding: 17rpx 0;
+  border-top: 1rpx dashed #efe5da;
+}
+
+.ledger-row:first-child {
+  border-top: 0;
+}
+
+.ledger-icon {
+  display: flex;
+  width: 54rpx;
+  height: 54rpx;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16rpx;
+  color: #b85246;
+  background: #fbeeea;
+  font-size: 22rpx;
+}
+
+.ledger-icon--combine,
+.ledger-icon--wish_refund {
+  color: #687d69;
+  background: #e6ece2;
+}
+
+.ledger-icon--task_undo {
+  color: #9b8b7d;
+  background: #f1e9df;
+}
+
+.ledger-body {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  margin-left: 13rpx;
+  flex-direction: column;
+}
+
+.ledger-label {
+  overflow: hidden;
+  color: #302923;
+  font-size: 22rpx;
+  line-height: 1.5;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ledger-date {
+  margin-top: 2rpx;
+  overflow: hidden;
+  color: #9b8b7d;
+  font-size: 17rpx;
+  line-height: 1.5;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ledger-deltas {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: flex-end;
+  flex-direction: column;
+  gap: 4rpx;
+  margin-left: 10rpx;
+}
+
+.delta {
+  padding: 2rpx 7rpx;
+  border-radius: 6rpx;
+  color: #956530;
+  background: #f9eedc;
+  font-family: Georgia, serif;
+  font-size: 18rpx;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.delta-fragment {
+  color: #5d705b;
+  background: #eef3ea;
+}
+
+.delta-negative {
+  color: #b85246;
+  background: #fbeeea;
+}
+
+.ledger-empty {
+  padding-top: 36rpx;
+}
+
+.partner-card {
+  margin-top: 20rpx;
+  padding: 24rpx 25rpx;
+  border: 1rpx solid #f0d9cf;
+  border-radius: 29rpx;
+  background: #f8ece5;
+}
+
+.partner-head {
+  display: flex;
+  align-items: center;
+}
+
+.partner-head .avatar {
+  margin-right: 12rpx;
+}
+
+.partner-head > view:last-child {
+  display: flex;
+  flex-direction: column;
+}
+
+.partner-name {
+  margin-top: 2rpx;
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 30rpx;
+}
+
+.partner-numbers {
+  display: flex;
+  gap: 60rpx;
+  margin-top: 20rpx;
+}
+
+.partner-numbers > view {
+  display: flex;
+  flex-direction: column;
+}
+
+.partner-number {
+  color: #913b32;
+  font-family: Georgia, serif;
+  font-size: 44rpx;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.partner-label {
+  margin-top: 4rpx;
+  color: #a38275;
+  font-size: 18rpx;
+}
+
+.partner-note {
+  display: block;
+  margin-top: 18rpx;
+  padding-top: 13rpx;
+  border-top: 1rpx dashed rgba(184, 82, 70, 0.16);
+  color: #a17e72;
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 19rpx;
+}
+
+.wallet-tip {
+  position: relative;
+  margin-top: 22rpx;
+  padding: 20rpx 24rpx 20rpx 50rpx;
+  border-radius: 20rpx;
+  color: #8d7a6a;
+  background: #f8f2e9;
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 20rpx;
+  line-height: 1.8;
+}
+
+.wallet-tip-mark {
+  position: absolute;
+  top: 5rpx;
+  left: 18rpx;
+  color: rgba(184, 82, 70, 0.25);
+  font-family: Georgia, serif;
+  font-size: 54rpx;
+  line-height: 1;
+}

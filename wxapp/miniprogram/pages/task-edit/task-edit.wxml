@@ -1,0 +1,120 @@
+<view class="page-shell edit-page">
+  <view wx:if="{{loading}}" class="loading-screen">
+    <view class="loading-dot"></view>
+    <text>正在打开约定</text>
+  </view>
+
+  <block wx:else>
+    <view class="edit-heading fade-up">
+      <text class="eyebrow">{{isEdit ? 'EDIT A PROMISE' : 'A NEW LITTLE PROMISE'}}</text>
+      <text class="edit-title">{{isEdit ? '修改这个约定' : '写下一个新约定'}}</text>
+      <text class="edit-sub">给每一件小事一个被记住的理由。</text>
+    </view>
+
+    <view class="card form-card fade-up">
+      <view class="field form-field">
+        <view class="between">
+          <text class="label">约定名称</text>
+          <text class="counter">{{form.title.length}}/60</text>
+        </view>
+        <input class="input" value="{{form.title}}" data-field="title" bindinput="onInput" maxlength="60" placeholder="比如：每天跑 5 圈" placeholder-class="placeholder" />
+      </view>
+
+      <view class="field form-field">
+        <text class="label">这个约定属于谁</text>
+        <view class="owner-options">
+          <view
+            wx:for="{{members}}"
+            wx:key="id"
+            class="owner-option {{form.ownerId === item.id ? 'is-active' : ''}}"
+            data-id="{{item.id}}"
+            bindtap="setOwner"
+          >
+            <view class="avatar avatar--{{item.tone}} avatar--small">{{item.letter}}</view>
+            <view class="owner-copy">
+              <text class="owner-name">{{item.name}}</text>
+              <text class="owner-role">{{item.id === form.ownerId ? '当前选择' : item.roleLabel}}</text>
+            </view>
+            <text wx:if="{{form.ownerId === item.id}}" class="owner-check">✓</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="field form-field">
+        <text class="label">重复方式</text>
+        <view class="segmented">
+          <view
+            wx:for="{{cadences}}"
+            wx:key="value"
+            class="segment {{form.cadence === item.value ? 'is-active' : ''}}"
+            data-value="{{item.value}}"
+            bindtap="setCadence"
+          >{{item.label}}</view>
+        </view>
+        <text class="hint">{{form.cadence === 'daily' ? '天天都能盖一次章' : form.cadence === 'weekly' ? '每周重新开始' : '只珍藏这一回'}}</text>
+      </view>
+
+      <view class="field form-field">
+        <text class="label">完成后的奖励</text>
+        <view class="reward-grid">
+          <view class="reward-type {{form.rewardType === 'cards' ? 'is-active' : ''}}" data-value="cards" bindtap="setRewardType">
+            <text class="reward-type-icon">🎟</text>
+            <view>
+              <text class="reward-type-title">许愿卡</text>
+              <text class="reward-type-sub">完成一次直接得卡</text>
+            </view>
+          </view>
+          <view class="reward-type {{form.rewardType === 'fragments' ? 'is-active' : ''}}" data-value="fragments" bindtap="setRewardType">
+            <text class="reward-type-icon">✨</text>
+            <view>
+              <text class="reward-type-title">许愿碎片</text>
+              <text class="reward-type-sub">慢慢攒成一张卡</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="reward-config">
+        <view class="reward-config-copy">
+          <text class="label">奖励数量</text>
+          <text class="hint">奖励会存进 {{ownerName}} 的存折</text>
+        </view>
+        <view class="stepper">
+          <text class="stepper-btn" data-delta="-1" bindtap="stepAmount">−</text>
+          <text class="stepper-value">{{form.rewardAmount}}</text>
+          <text class="stepper-btn" data-delta="1" bindtap="stepAmount">＋</text>
+        </view>
+      </view>
+
+      <view class="field form-field">
+        <text class="label">挑一个小图标</text>
+        <view class="icon-grid">
+          <view
+            wx:for="{{icons}}"
+            wx:key="*this"
+            class="icon-option {{form.icon === item ? 'is-active' : ''}}"
+            data-value="{{item}}"
+            bindtap="setIcon"
+          >{{item}}</view>
+        </view>
+      </view>
+
+      <view class="field form-field">
+        <view class="between">
+          <text class="label">想对 TA 说的话 <text class="optional">选填</text></text>
+          <text class="counter">{{form.note.length}}/160</text>
+        </view>
+        <textarea class="textarea" value="{{form.note}}" data-field="note" bindinput="onInput" maxlength="160" placeholder="写一句只有你们懂的小备注…" placeholder-class="placeholder" />
+      </view>
+
+      <text wx:if="{{error}}" class="form-error">{{error}}</text>
+
+      <button class="btn btn-primary btn-block save-btn" bindtap="save" disabled="{{busy}}">{{busy ? '正在保存…' : isEdit ? '保存修改' : '写下约定'}}</button>
+    </view>
+
+    <view class="page-footer">
+      <text>♡</text>
+      <text>一点认真，一点偏心。</text>
+    </view>
+  </block>
+</view>
