@@ -5,6 +5,8 @@
 一个完整的双人愿望管理应用：**Web / PWA + 微信小程序 + 微信云开发** 双端实现。  
 项目从产品规则、数据模型、后端/云函数、前端页面到测试均为独立完成。
 
+**在线 Demo：** [yuyuan-wishbook.onrender.com](https://yuyuan-wishbook.onrender.com)（演示暗号：`yuyuan-demo`，Render 免费实例首次打开可能需要几十秒唤醒）
+
 ![予愿桌面端](docs/screenshots/home-desktop.webp)
 ![予愿存折](docs/screenshots/wallet-desktop.webp)
 
@@ -157,6 +159,8 @@ Web 端每次修改都携带版本号，服务端条件更新；版本不匹配�
 ## 部署
 
 ### Web 端（Render）
+
+已部署的在线 Demo：[https://yuyuan-wishbook.onrender.com](https://yuyuan-wishbook.onrender.com)（暗号：`yuyuan-demo`）。
 
 仓库包含 [render.yaml](render.yaml)，可以在 Render 中直接导入：
 
